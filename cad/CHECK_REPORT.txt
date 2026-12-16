@@ -1,0 +1,19 @@
+collisions / screw misalignment: NONE
+minimum running clearances over 0..2 rad (mm):
+       guide - sdeck       0.00
+         car - guide       0.00
+       sdeck - top         0.00
+       sdeck - servo       0.00
+         tip - tip         0.00
+         cam - car         0.30
+       guide - tip         0.60
+        palm - tip         0.60
+     adapter - guide       0.60
+     adapter - car         0.60
+         car - palm        0.92
+       servo - top         1.50
+     adapter - servo       2.51
+   perfboard - servo       2.95
+closed tips overlap mm3: [0.0, 0.0, 0.0]
+intended press fits mm3: palm 4.62  perfboard 0.11  gsense 0.11
+OVERALL: height 141.0 mm (finger end to arm face), width 156 mm; finger length below guide plate 66 mm
