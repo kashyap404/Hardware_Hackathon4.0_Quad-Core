@@ -1,0 +1,88 @@
+
+<mujoco model="hh4_adaptive_cartesian_gripper">
+<compiler angle="radian" meshdir="meshes" autolimits="true"/>
+<option timestep="0.002" gravity="0 0 -9.81" integrator="implicitfast"/>
+<asset>
+<mesh name="wrist_mesh" file="wrist_quick_mount.stl" scale="0.001 0.001 0.001"/>
+<mesh name="palm_mesh" file="palm_base_housing.stl" scale="0.001 0.001 0.001"/>
+<mesh name="pinion_mesh" file="main_pinion_x.stl" scale="0.001 0.001 0.001"/>
+<mesh name="l_carr_mesh" file="left_cartesian_carriage.stl" scale="0.001 0.001 0.001"/>
+<mesh name="r_carr_mesh" file="right_cartesian_carriage.stl" scale="0.001 0.001 0.001"/>
+<mesh name="l_prox_mesh" file="left_proximal_slider.stl" scale="0.001 0.001 0.001"/>
+<mesh name="r_prox_mesh" file="right_proximal_slider.stl" scale="0.001 0.001 0.001"/>
+<mesh name="l_dist_mesh" file="left_distal_tip.stl" scale="0.001 0.001 0.001"/>
+<mesh name="r_dist_mesh" file="right_distal_tip.stl" scale="0.001 0.001 0.001"/>
+<material name="mat_pla_dark" rgba="0.14 0.15 0.18 1"/>
+<material name="mat_blue_carr" rgba="0.18 0.45 0.85 1"/>
+<material name="mat_green_finger" rgba="0.18 0.68 0.35 1"/>
+<material name="mat_orange_gear" rgba="0.92 0.52 0.18 1"/>
+<material name="mat_copper" rgba="0.88 0.55 0.22 1"/>
+</asset>
+<default>
+<joint damping="0.05" armature="0.001"/>
+<geom condim="4" friction="0.95 0.005 0.0001"/>
+</default>
+<worldbody>
+<light pos="0 -0.4 0.4" dir="0 0.6 -0.7" diffuse="0.95 0.95 0.95"/>
+<geom name="bench" type="plane" size="0.5 0.5 0.01" pos="0 0 -0.115" rgba="0.92 0.93 0.95 1"/>
+<body name="gripper_mount_base" pos="0 0 0">
+<geom type="mesh" mesh="wrist_mesh" material="mat_pla_dark" contype="0" conaffinity="0"/>
+<geom type="mesh" mesh="palm_mesh" material="mat_pla_dark" contype="0" conaffinity="0"/>
+<site name="cap_cs3_palm" type="box" size="0.015 0.006 0.001" pos="0 -0.011 -0.0125" material="mat_copper"/>
+<body name="x_pinion" pos="0 -0.014 0.00275">
+<joint name="axis1_x_clamp" type="hinge" axis="0 1 0" range="0 2.6"/>
+<geom type="mesh" mesh="pinion_mesh" pos="0 0.014 -0.00275" material="mat_orange_gear" contype="0" conaffinity="0"/>
+</body>
+<body name="left_carriage" pos="0 0 0">
+<joint name="left_x_slide" type="slide" axis="1 0 0" range="0 0.022"/>
+<geom type="mesh" mesh="l_carr_mesh" material="mat_blue_carr" contype="0" conaffinity="0"/>
+<body name="left_z_proximal" pos="0 0 0">
+<joint name="axis2_z1_slide" type="slide" axis="0 0 1" range="-0.020 0.020"/>
+<geom type="mesh" mesh="l_prox_mesh" material="mat_green_finger" contype="0" conaffinity="0"/>
+<geom type="box" size="0.005 0.008 0.024" pos="-0.027 -0.008 -0.038" material="mat_green_finger"/>
+<body name="left_distal_phalanx" pos="-0.027 -0.008 -0.064">
+<joint name="left_wrap_knuckle" type="hinge" axis="0 1 0" range="0 0.65" stiffness="0.35" damping="0.02"/>
+<geom type="mesh" mesh="l_dist_mesh" material="mat_green_finger" contype="0" conaffinity="0"/>
+<geom type="box" size="0.004 0.007 0.015" pos="0.001 0 -0.019" material="mat_green_finger"/>
+<site name="cap_cs1_left" type="box" size="0.0008 0.006 0.012" pos="0.0052 0 -0.019" material="mat_copper"/>
+</body>
+</body>
+</body>
+<body name="right_carriage" pos="0 0 0">
+<joint name="right_x_slide" type="slide" axis="-1 0 0" range="0 0.022"/>
+<geom type="mesh" mesh="r_carr_mesh" material="mat_blue_carr" contype="0" conaffinity="0"/>
+<body name="right_z_proximal" pos="0 0 0">
+<joint name="axis3_z2_slide" type="slide" axis="0 0 1" range="-0.020 0.020"/>
+<geom type="mesh" mesh="r_prox_mesh" material="mat_green_finger" contype="0" conaffinity="0"/>
+<geom type="box" size="0.005 0.008 0.024" pos="0.027 -0.008 -0.038" material="mat_green_finger"/>
+<body name="right_distal_phalanx" pos="0.027 -0.008 -0.064">
+<joint name="right_wrap_knuckle" type="hinge" axis="0 -1 0" range="0 0.65" stiffness="0.35" damping="0.02"/>
+<geom type="mesh" mesh="r_dist_mesh" material="mat_green_finger" contype="0" conaffinity="0"/>
+<geom type="box" size="0.004 0.007 0.015" pos="-0.001 0 -0.019" material="mat_green_finger"/>
+<site name="cap_cs2_right" type="box" size="0.0008 0.006 0.012" pos="-0.0052 0 -0.019" material="mat_copper"/>
+</body>
+</body>
+</body>
+</body>
+<!--  Test Object: 26 mm Industrial Cube on Workbench  -->
+<body name="test_block" pos="0 -0.008 -0.092">
+<freejoint/>
+<geom name="test_block_geom" type="box" size="0.013 0.013 0.018" rgba="0.85 0.25 0.22 0.95" mass="0.04"/>
+</body>
+</worldbody>
+<equality>
+<joint joint1="left_x_slide" joint2="axis1_x_clamp" polycoef="0 0.012 0 0 0"/>
+<joint joint1="right_x_slide" joint2="axis1_x_clamp" polycoef="0 0.012 0 0 0"/>
+</equality>
+<actuator>
+<position name="m1_x_clamp_servo" joint="axis1_x_clamp" kp="18.0" ctrlrange="0 2.6" forcerange="-0.98 0.98"/>
+<position name="m2_z1_slide_servo" joint="axis2_z1_slide" kp="25.0" ctrlrange="-0.020 0.020" forcerange="-0.35 0.35"/>
+<position name="m3_z2_slide_servo" joint="axis3_z2_slide" kp="25.0" ctrlrange="-0.020 0.020" forcerange="-0.35 0.35"/>
+</actuator>
+<sensor>
+<touch name="cs1_left_tip" site="cap_cs1_left"/>
+<touch name="cs2_right_tip" site="cap_cs2_right"/>
+<touch name="cs3_palm_pad" site="cap_cs3_palm"/>
+<actuatorfrc name="ges026_x_current" actuator="m1_x_clamp_servo"/>
+</sensor>
+</mujoco>
