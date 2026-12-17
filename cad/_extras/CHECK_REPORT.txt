@@ -1,0 +1,74 @@
+ZERO-GAP 3-JAW GRIPPER v11 - CHECK REPORT   (assembly steps + BOM: ASSEMBLY_GUIDE_v11.pdf)
+=========================================
+Changes from v10
+  - ONE cam (single 3 mm layer) and ONE top plate layer: laser = 2 parts total.
+  - Horn adapter removed: 25T aluminium disc horn (4x M3 tapped, dia 14 circle) bolts straight to the cam,
+    4x M3x6 from below; heads spin in a round pocket in the guide plate. Drive is rigid: servo -> horn -> cam.
+  - Cam is located by the servo shaft only (guide-plate pivot removed): one locating axis, no binding.
+    Servo case is held by the deck window (0.3 mm/side) + 2 screws, so only horn + cam rotate.
+  - Electrode slot removed from the claw tips (tape copper on the jaw face if you want touch sensing).
+  - Max screw M3x25. Frame: legs (45/165/285 deg) and pillars (60/180/300 deg) offset so every screw is short and
+    reachable; M3 threads straight into 2.8 mm printed pilots (no inserts, no nut traps).
+  - Printed parts 4 (guide, carrier x3, tip x3, deck+pillars).
+
+FINAL PACKAGE
+  1_LASER_DXF/ALL_LASER_PARTS_3mm_acrylic_cam_and_top_plate.dxf  - one file, mm, layer CUT, 18 closed polylines, 289 x 156 mm
+  2_PRINT_GROUP_A_under_3h  - deck+pillars x1, carriers x3     est. ~1.0-1.5 h fast printer, ~3.5 h Ender-class (use 0.28 mm there)
+  3_PRINT_GROUP_B           - guide plate x1, claw tips x3      est. ~1.7-2 h fast printer, ~6 h Ender-class
+  (the two round plates are in different groups; estimates are from layer slicing, not a real slicer)
+  4_SIM_XML                 - gripper_v11.xml + meshes + run_sim.py
+SCREWS: all M3. 6x M3x25 + 6 nuts, 6x M3x12, 2x M3x10, 4x M3x6 (horn kit), 1x horn centre screw (servo/horn kit).
+
+AUTOMATED CHECKS
+collisions / screw misalignment over 0..2 rad: NONE
+  deck_M3x12  threads  7.9 mm into the 2.8 mm pilot in guide  (M3 in PETG/PLA: >= 5 mm is plenty)
+  top_M3x12   threads  8.4 mm into the 2.8 mm pilot in deck   (M3 in PETG/PLA: >= 5 mm is plenty)
+  servo_M3x10 threads  4.7 mm into the 2.8 mm pilot in deck   (M3 in PETG/PLA: >= 5 mm is plenty)
+seating (0.00 = resting on its support, nothing floats):
+       horn on cam       gap 0.00 mm   cam bolted to horn (4x M3x6) - cam hangs on the servo
+      servo on deck      gap 0.00 mm   tabs on deck
+       deck on guide     gap 0.00 mm   leg tops in deck seats
+        top on deck      gap 0.00 mm   on pillar tops
+  perfboard on deck      gap 0.00 mm   flat, zip-tied
+     gsense on deck      gap 0.00 mm   flat, zip-tied
+       tip0 on car0      gap 0.00 mm   stem end on pocket floor
+       car0 on guide     gap 0.00 mm   V-way bearing
+  cam running gap above guide plate: 0.30 mm
+minimum running clearances (mm, <3 shown):
+        deck - guide       0.00
+         car - guide       0.00
+        deck - top         0.00
+        deck - servo       0.00
+        deck - perfboard   0.00
+        deck - gsense      0.00
+         cam - horn        0.00
+         car - tip         0.00
+         tip - tip         0.00
+         cam - guide       0.30
+         cam - car         0.30
+       servo - top         1.50
+       guide - tip         2.00
+         cam - servo       2.55
+closed tips overlap mm3: [0.0, 0.0, 0.0]
+OVERALL: height 130.7 mm (finger end to arm face), width 156 mm; finger length below guide plate 66 mm
+claw bolts vs neighbouring claw bolts: max overlap 0.000 mm3
+screw lengths (max allowed M3x25):
+  M3x6 pan (horn kit)  4x  cam -> horn tapped holes, engages 2.5 of 2.5 mm horn OK
+  M3x10                2x  servo tabs -> deck pilots                           OK
+  M3x12                3x  deck -> leg pilots                                  OK
+  M3x12                3x  top plate -> pillar pilots                          OK
+  M3x25 + nut          6x  claw tip -> carrier                                 OK
+  claw M3x25: nut engagement 2.4 of 2.4 mm  OK
+  horn screw heads: bottom z -1.8, pocket floor -2.6 -> clear 0.8 mm
+printability (print orientation, 0.2 mm layers):
+  P1_bottom_guide_plate        bodies 1  watertight True  floating islands 0  longest unsupported span 0.0 mm
+      hole cross-sections seen: {'4-corner (rect/V-way/pocket)': 48, 'round': 124}
+  P2_jaw_carrier_x3            bodies 1  watertight True  floating islands 0  longest unsupported span 2.4 mm
+      hole cross-sections seen: {}
+  P3_claw_tip_x3               bodies 1  watertight True  floating islands 0  longest unsupported span 10.3 mm
+      hole cross-sections seen: {'4-corner (rect/V-way/pocket)': 17}
+  P4_servo_deck_with_pillars   bodies 1  watertight True  floating islands 0  longest unsupported span 11.4 mm
+      hole cross-sections seen: {'round': 140, 'rounded slot/window': 100}
+drive check: MG995 ~0.98 Nm / 19 mm per rad = ~52 N total radial jaw force; spiral pressure angle 19-47 deg (not self-locking)
+sim (sim/run_sim.py --test):
+object lifted 55.7 mm -> PASS

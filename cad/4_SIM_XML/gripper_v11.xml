@@ -1,0 +1,116 @@
+<mujoco model="ZeroGap_3Jaw_Gripper_v11">
+  <!-- Units: mesh files in mm (scaled 0.001). Frame: z up, origin = guide-plate top face. -->
+  <!-- v11: horn bolted straight to ONE 3 mm cam (no adapter); cam located by the servo shaft only. -->
+  <compiler angle="radian" meshdir="meshes" autolimits="true"/>
+  <option timestep="0.001" gravity="0 0 -9.81" integrator="implicitfast" cone="elliptic" iterations="80"/>
+
+  <asset>
+    <mesh name="guide"   file="guide.stl"     scale="0.001 0.001 0.001"/>
+    <mesh name="deck"    file="deck.stl"      scale="0.001 0.001 0.001"/>
+    <mesh name="top"     file="top.stl"       scale="0.001 0.001 0.001"/>
+    <mesh name="cam"     file="cam.stl"       scale="0.001 0.001 0.001"/>
+    <mesh name="horn"    file="horn.stl"      scale="0.001 0.001 0.001"/>
+    <mesh name="servo"   file="servo.stl"     scale="0.001 0.001 0.001"/>
+    <mesh name="pboard"  file="pboard.stl"    scale="0.001 0.001 0.001"/>
+    <mesh name="gsense"  file="gsense.stl"    scale="0.001 0.001 0.001"/>
+    <mesh name="hw"      file="hw_static.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="hw_cam"  file="hw_cam.stl"    scale="0.001 0.001 0.001"/>
+    <mesh name="hw_jaw"  file="hw_jaw.stl"    scale="0.001 0.001 0.001"/>
+    <mesh name="carrier" file="carrier.stl"   scale="0.001 0.001 0.001"/>
+    <mesh name="tip"     file="tip.stl"       scale="0.001 0.001 0.001"/>
+    <material name="acrylic" rgba="0.75 0.85 0.95 0.55" specular="0.6" shininess="0.8"/>
+    <material name="cam"     rgba="0.92 0.52 0.18 0.9"/>
+    <material name="petg"    rgba="0.20 0.22 0.27 1"/>
+    <material name="jaw"     rgba="0.16 0.44 0.85 1"/>
+    <material name="tipmat"  rgba="0.18 0.68 0.35 1"/>
+    <material name="servo"   rgba="0.10 0.10 0.12 1"/>
+    <material name="steel"   rgba="0.78 0.80 0.84 1" specular="0.9"/>
+    <material name="pcb"     rgba="0.80 0.66 0.30 1"/>
+    <material name="copper"  rgba="0.88 0.55 0.22 0.6"/>
+    <material name="obj"     rgba="0.85 0.25 0.25 1"/>
+  </asset>
+
+  <default>
+    <joint damping="0.06" armature="0.002"/>
+    <geom condim="6" friction="0.82 0.015 0.002" solref="0.008 1" solimp="0.95 0.99 0.001"/>
+    <default class="vis"><geom contype="0" conaffinity="0" group="1"/></default>
+  </default>
+
+  <worldbody>
+    <light pos="0.25 -0.35 0.6" dir="-0.4 0.5 -0.8" diffuse="0.95 0.95 0.95"/>
+    <geom name="bench" type="plane" size="0.6 0.6 0.01" rgba="0.90 0.92 0.94 1"/>
+
+    <!-- test object: 40 mm dia x 50 mm cylinder, 60 g -->
+    <body name="test_object" pos="0 0 0.025">
+      <freejoint name="obj_free"/>
+      <geom name="obj" type="cylinder" size="0.020 0.025" mass="0.06" material="obj"/>
+    </body>
+
+    <!-- Arm flange: a vertical slide stands in for the robot arm (top plate = arm mount). Finger ends 5 mm above the bench. -->
+    <body name="gripper_base" pos="0 0 0.079">
+      <joint name="arm_z_lift" type="slide" axis="0 0 1" range="0 0.080" damping="60"/>
+      <inertial pos="0 0 0.03" mass="0.50" diaginertia="0.002 0.002 0.002"/>
+      <geom class="vis" type="mesh" mesh="guide"  material="petg"/>
+      <geom class="vis" type="mesh" mesh="deck"   material="petg"/>
+      <geom class="vis" type="mesh" mesh="top"    material="acrylic"/>
+      <geom class="vis" type="mesh" mesh="servo"  material="servo"/>
+      <geom class="vis" type="mesh" mesh="pboard" material="pcb"/>
+      <geom class="vis" type="mesh" mesh="gsense" rgba="0.1 0.45 0.2 1"/>
+      <geom class="vis" type="mesh" mesh="hw"     material="steel"/>
+
+      <!-- Rotating drive (one rigid body on the servo axis): 25T disc horn + 4x M3x6 + laser cam -->
+      <body name="scroll_cam" pos="0 0 0">
+        <joint name="m1_scroll_motor" type="hinge" axis="0 0 1" pos="0 0 0" range="0 2.0" frictionloss="0.02"/>
+        <inertial pos="0 0 0.003" mass="0.06" diaginertia="0.00009 0.00009 0.00017"/>
+        <geom class="vis" type="mesh" mesh="cam"     material="cam"/>
+        <geom class="vis" type="mesh" mesh="horn"    rgba="0.95 0.95 0.95 1"/>
+        <geom class="vis" type="mesh" mesh="hw_cam"  material="steel"/>
+      </body>
+
+      <body name="jaw1" euler="0 0 0">
+        <joint name="jaw1_slide" type="slide" axis="-1 0 0" range="0 0.038" frictionloss="0.10"/>
+        <inertial pos="0.045 0 -0.03" mass="0.026" diaginertia="2e-5 2e-5 1e-5"/>
+        <geom class="vis" type="mesh" mesh="carrier" material="jaw"/>
+        <geom class="vis" type="mesh" mesh="hw_jaw"  material="steel"/>
+        <geom name="tip1" type="mesh" mesh="tip" material="tipmat" contype="2" conaffinity="1"/>
+        <site name="cap_cs1_jaw1" type="box" size="0.004 0.008 0.030" pos="0.039 0 -0.044" material="copper"/>
+      </body>
+      <body name="jaw2" euler="0 0 2.094395">
+        <joint name="jaw2_slide" type="slide" axis="-1 0 0" range="0 0.038" frictionloss="0.10"/>
+        <inertial pos="0.045 0 -0.03" mass="0.026" diaginertia="2e-5 2e-5 1e-5"/>
+        <geom class="vis" type="mesh" mesh="carrier" material="jaw"/>
+        <geom class="vis" type="mesh" mesh="hw_jaw"  material="steel"/>
+        <geom name="tip2" type="mesh" mesh="tip" material="tipmat" contype="2" conaffinity="1"/>
+        <site name="cap_cs2_jaw2" type="box" size="0.004 0.008 0.030" pos="0.039 0 -0.044" material="copper"/>
+      </body>
+      <body name="jaw3" euler="0 0 4.188790">
+        <joint name="jaw3_slide" type="slide" axis="-1 0 0" range="0 0.038" frictionloss="0.10"/>
+        <inertial pos="0.045 0 -0.03" mass="0.026" diaginertia="2e-5 2e-5 1e-5"/>
+        <geom class="vis" type="mesh" mesh="carrier" material="jaw"/>
+        <geom class="vis" type="mesh" mesh="hw_jaw"  material="steel"/>
+        <geom name="tip3" type="mesh" mesh="tip" material="tipmat" contype="2" conaffinity="1"/>
+        <site name="cap_cs3_jaw3" type="box" size="0.004 0.008 0.030" pos="0.039 0 -0.044" material="copper"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <!-- Spiral cam: jaw travel s = 0.019 * theta  (0..2.0 rad -> 0..38 mm, aperture 76 -> 0 mm) -->
+  <equality>
+    <joint joint1="jaw1_slide" joint2="m1_scroll_motor" polycoef="0 0.019 0 0 0" solref="0.002 1"/>
+    <joint joint1="jaw2_slide" joint2="m1_scroll_motor" polycoef="0 0.019 0 0 0" solref="0.002 1"/>
+    <joint joint1="jaw3_slide" joint2="m1_scroll_motor" polycoef="0 0.019 0 0 0" solref="0.002 1"/>
+  </equality>
+
+  <actuator>
+    <position name="mg995" joint="m1_scroll_motor" kp="30" ctrlrange="0 2.0" forcerange="-0.98 0.98"/>
+    <position name="arm_z" joint="arm_z_lift" kp="1500" ctrlrange="0 0.080" forcerange="-40 40"/>
+  </actuator>
+
+  <sensor>
+    <touch name="cs1_jaw1" site="cap_cs1_jaw1"/>
+    <touch name="cs2_jaw2" site="cap_cs2_jaw2"/>
+    <touch name="cs3_jaw3" site="cap_cs3_jaw3"/>
+    <actuatorfrc name="mg995_torque" actuator="mg995"/>
+    <jointpos name="cam_angle" joint="m1_scroll_motor"/>
+  </sensor>
+</mujoco>
