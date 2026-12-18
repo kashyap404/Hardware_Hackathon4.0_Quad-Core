@@ -22,9 +22,9 @@ Before building the hardware we tested the pick-and-place task on a Franka Emika
 </p>
 
 <p align="center">
-  <video src="mujoco_2.mp4" controls muted loop width="720"></video>
+  <video src="img/mujoco_2.mp4" controls muted loop width="720"></video>
   <br>
-  <em>Full pick-and-place sequence. If the video does not play, open <a href="mujoco_2.mp4">mujoco_2.mp4</a>.</em>
+  <em>Full pick-and-place sequence. If the video does not play, open <a href="img/mujoco_2.mp4">mujoco_2.mp4</a>.</em>
 </p>
 
 The simulation shows the intended use: the arm approaches, the gripper closes until it meets the
