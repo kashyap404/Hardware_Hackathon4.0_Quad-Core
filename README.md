@@ -11,6 +11,14 @@ One servo. Three self-centering jaws. Grips anything from Ø76 mm down to 0 mm.
 
 </div>
 
+<p align="center">
+  <img src="img/real_2.jpeg" alt="Quadcore gripper" width="720">
+</p>
+
+<p align="center">
+  <img src="img/real_3.jpeg" alt="Quadcore gripper" width="720">
+</p>
+
 ---
 
 ## Simulation
@@ -111,7 +119,9 @@ Hardware_Hackathon4.0_Quad-Core/
 │   ├── mujoco_2.mp4
 │   ├── pcb_1.jpeg
 │   ├── pcb_2.jpeg
-│   └── real_1.jpeg
+│   ├── real_1.jpeg
+│   ├── real_2.jpeg
+│   └── real_3.jpeg
 ├── cad/
 │   ├── ALL_LASER_PARTS_3mm_acrylic_cam_and_top_plate.dxf   (3 mm acrylic, laser cut)
 │   ├── PLATE_A_deck_plus_3_carriers.stl                    (3D print)
