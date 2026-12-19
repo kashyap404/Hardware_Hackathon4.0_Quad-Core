@@ -29,6 +29,19 @@ Before building the hardware, we tested the pick-and-place task on a Franka Emik
 
 ---
 
+## Hardware
+
+<p align="center">
+  <img src="img/real_1.jpeg" alt="Assembled Quadcore gripper" width="560">
+</p>
+
+<p align="center">
+  <img src="img/pcb_1.jpeg" alt="Quadcore carrier PCB, view 1" width="360">
+  <img src="img/pcb_2.jpeg" alt="Quadcore carrier PCB, view 2" width="360">
+</p>
+
+---
+
 ## Problem
 
 Industrial lines handle parts that differ in shape, size, weight, rigidity and surface texture.
@@ -89,13 +102,16 @@ turning the cam moves all three jaws in or out together. The slot is linear:
 ## Repository layout
 
 ```
-.
+Hardware_Hackathon4.0_Quad-Core/
 ├── README.md
 ├── BOM.md
 ├── BOM.csv
 ├── img/
 │   ├── mujoco_1.jpeg
-│   └── mujoco_2.mp4
+│   ├── mujoco_2.mp4
+│   ├── pcb_1.jpeg
+│   ├── pcb_2.jpeg
+│   └── real_1.jpeg
 ├── cad/
 │   ├── ALL_LASER_PARTS_3mm_acrylic_cam_and_top_plate.dxf   (3 mm acrylic, laser cut)
 │   ├── PLATE_A_deck_plus_3_carriers.stl                    (3D print)
